@@ -1,0 +1,5487 @@
+{
+  "schema_version": "1.0.0",
+  "msdial_version": "dev",
+  "source_ref": "systemsomicslab/MsdialWorkbench@master",
+  "features": {
+    "csv_accepts_float_whole_order": true,
+    "csv_requires_positive_analytical_order": true,
+    "csv_refuses_order_problems_with_blank_interpolation": true,
+    "supports_not_applicable_and_overridden": true,
+    "reads_export_as_mztabm": true,
+    "ascii_method_modes": [
+      "lcms",
+      "dims",
+      "imms",
+      "lcimms"
+    ]
+  },
+  "keys": [
+    {
+      "canonical_key": "ms1 data type",
+      "display_name": "MS1 data type",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Centroid",
+          "Profile"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms2 data type",
+      "display_name": "MS2 data type",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Centroid",
+          "Profile"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ion mode",
+      "display_name": "Ion mode",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Positive",
+          "Negative"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "target omics",
+      "display_name": "Target omics",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Metabolomics",
+          "Lipidomics"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "acquisition type",
+      "display_name": "Acquisition type",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "DDA",
+          "SWATH",
+          "AIF"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "machine category",
+      "display_name": "Machine category",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "GCMS",
+          "LCMS",
+          "IMMS",
+          "LCIMMS",
+          "IFMS",
+          "IIMMS",
+          "IDIMS"
+        ],
+        "case_sensitive": true,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": "Matched case-sensitively in MS-DIAL; lowercase values are silently ignored."
+    },
+    {
+      "canonical_key": "solvent type",
+      "display_name": "Solvent type",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "CH3COONH4",
+          "HCOONH4",
+          "NH4HCO3"
+        ],
+        "case_sensitive": true,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": "Matched case-sensitively in MS-DIAL; lowercase values are silently ignored."
+    },
+    {
+      "canonical_key": "searched lipid class",
+      "display_name": "Searched lipid class",
+      "aliases": [],
+      "kind": "lipid_class_list",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": "Must appear after 'Ion mode' when using Negative mode; filtered immediately on read."
+    },
+    {
+      "canonical_key": "msp file path",
+      "display_name": "MSP file path",
+      "aliases": [],
+      "kind": "path",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".msp"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "lbm file path",
+      "display_name": "LBM file path",
+      "aliases": [],
+      "kind": "path",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".lbm",
+        ".lbm2"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "text db file path",
+      "display_name": "Text DB file path",
+      "aliases": [],
+      "kind": "path",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".txt",
+        ".tsv"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "isotope text db file path",
+      "display_name": "Isotope text DB file path",
+      "aliases": [],
+      "kind": "path",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".txt",
+        ".tsv"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "compounds library file path for target detection",
+      "display_name": "Compounds library file path for target detection",
+      "aliases": [],
+      "kind": "path",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".txt",
+        ".tsv"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "compounds library file path for rt correction",
+      "display_name": "Compounds library file path for RT correction",
+      "aliases": [],
+      "kind": "path",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".txt",
+        ".tsv"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "rt correction peak selection file path",
+      "display_name": "RT correction peak selection file path",
+      "aliases": [],
+      "kind": "path",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".txt",
+        ".tsv",
+        ".csv"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "is private version of tada",
+      "display_name": "Is private version of TADA",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "is private version",
+      "display_name": "Is private version",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "retention time begin",
+      "display_name": "Retention time begin",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "retention time end",
+      "display_name": "Retention time end",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms1 mass range begin",
+      "display_name": "MS1 mass range begin",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms1 mass range end",
+      "display_name": "MS1 mass range end",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms2 mass range begin",
+      "display_name": "MS2 mass range begin",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms2 mass range end",
+      "display_name": "MS2 mass range end",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "accuracy type",
+      "display_name": "Accuracy type",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "IsNominal",
+          "IsAccurate"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms1 tolerance for centroid",
+      "display_name": "MS1 tolerance for centroid",
+      "aliases": [
+        "mass accuracy"
+      ],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": true,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms2 tolerance for centroid",
+      "display_name": "MS2 tolerance for centroid",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": true,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "smoothing method",
+      "display_name": "Smoothing method",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "SimpleMovingAverage",
+          "LinearWeightedMovingAverage",
+          "SavitzkyGolayFilter",
+          "BinomialFilter",
+          "LowessFilter",
+          "LoessFilter"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "smoothing level",
+      "display_name": "Smoothing level",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "average peak width",
+      "display_name": "Average peak width",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 1.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "minimum peak width",
+      "display_name": "Minimum peak width",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 1.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "minimum peak height",
+      "display_name": "Minimum peak height",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass slice width",
+      "display_name": "Mass slice width",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": true,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "max charge number",
+      "display_name": "Max charge number",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 1.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "searched adduct ions",
+      "display_name": "Searched adduct ions",
+      "aliases": [],
+      "kind": "adduct_list",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "exclude mass list",
+      "display_name": "Exclude mass list",
+      "aliases": [
+        "excluded mass list",
+        "exclusion mass list"
+      ],
+      "kind": "exclude_mass_list",
+      "modes": [
+        "lcms",
+        "gcms",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": "Read by lcms, gcms, imms, and lcimms; NOT read by dims."
+    },
+    {
+      "canonical_key": "sigma window value",
+      "display_name": "Sigma window value",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": true,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "amplitude cut off",
+      "display_name": "Amplitude cut off",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "relative amplitude cut off",
+      "display_name": "Relative amplitude cut off",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "keep isotope range",
+      "display_name": "Keep isotope range",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "exclude after precursor",
+      "display_name": "Exclude after precursor",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "keep original precursor isotopes",
+      "display_name": "Keep original precursor isotopes",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "target ce",
+      "display_name": "Target CE",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "rt tolerance for msp-based annotation",
+      "display_name": "RT tolerance for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ri tolerance for msp-based annotation",
+      "display_name": "RI tolerance for MSP-based annotation",
+      "aliases": [
+        "ri tolerance for identification",
+        "retention index tolerance for identification"
+      ],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ccs tolerance for msp-based annotation",
+      "display_name": "CCS tolerance for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass range begin for msp-based annotation",
+      "display_name": "Mass range begin for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass range end for msp-based annotation",
+      "display_name": "Mass range end for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "relative amplitude cutoff for msp-based annotation",
+      "display_name": "Relative amplitude cutoff for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "absolute amplitude cutoff for msp-based annotation",
+      "display_name": "Absolute amplitude cutoff for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "weighted dot product cutoff for msp-based annotation",
+      "display_name": "Weighted dot product cutoff for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "simple dot product cutoff for msp-based annotation",
+      "display_name": "Simple dot product cutoff for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "reverse dot product cutoff for msp-based annotation",
+      "display_name": "Reverse dot product cutoff for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "square root of weighted dot product cutoff for msp-based annotation",
+      "display_name": "Square root of weighted dot product cutoff for MSP-based annotation",
+      "aliases": [
+        "weighted dot product cutoff"
+      ],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "square root of simple dot product cutoff for msp-based annotation",
+      "display_name": "Square root of simple dot product cutoff for MSP-based annotation",
+      "aliases": [
+        "simple dot product cutoff"
+      ],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "square root of reverse dot product cutoff for msp-based annotation",
+      "display_name": "Square root of reverse dot product cutoff for MSP-based annotation",
+      "aliases": [
+        "reverse dot product cutoff"
+      ],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "matched peaks percentage cutoff for msp-based annotation",
+      "display_name": "Matched peaks percentage cutoff for MSP-based annotation",
+      "aliases": [
+        "matched peaks percentage cutoff"
+      ],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "minimum spectrum match for msp-based annotation",
+      "display_name": "Minimum spectrum match for MSP-based annotation",
+      "aliases": [
+        "minimum spectrum match"
+      ],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "total score cutoff for msp-based annotation",
+      "display_name": "Total score cutoff for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms1 tolerance for msp-based annotation",
+      "display_name": "MS1 tolerance for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms2 tolerance for msp-based annotation",
+      "display_name": "MS2 tolerance for MSP-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use retention information for msp-based annotation scoring",
+      "display_name": "Use retention information for MSP-based annotation scoring",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use retention information for msp-based annotation filtering",
+      "display_name": "Use retention information for MSP-based annotation filtering",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use ccs for msp-based annotation scoring",
+      "display_name": "Use CCS for MSP-based annotation scoring",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use ccs for msp-based annotation filtering",
+      "display_name": "Use CCS for MSP-based annotation filtering",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "only report top hit for msp-based annotation",
+      "display_name": "Only report top hit for MSP-based annotation",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "execute annotation process only for alignment file",
+      "display_name": "Execute annotation process only for alignment file",
+      "aliases": [
+        "execute annotation process only for alignment file for msp-based annotation",
+        "execute annotation process only for alignment file for lbm-based annotation"
+      ],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "rt tolerance for lbm-based annotation",
+      "display_name": "RT tolerance for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ri tolerance for lbm-based annotation",
+      "display_name": "RI tolerance for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ccs tolerance for lbm-based annotation",
+      "display_name": "CCS tolerance for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass range begin for lbm-based annotation",
+      "display_name": "Mass range begin for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass range end for lbm-based annotation",
+      "display_name": "Mass range end for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "relative amplitude cutoff for lbm-based annotation",
+      "display_name": "Relative amplitude cutoff for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "absolute amplitude cutoff for lbm-based annotation",
+      "display_name": "Absolute amplitude cutoff for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "weighted dot product cutoff for lbm-based annotation",
+      "display_name": "Weighted dot product cutoff for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "simple dot product cutoff for lbm-based annotation",
+      "display_name": "Simple dot product cutoff for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "reverse dot product cutoff for lbm-based annotation",
+      "display_name": "Reverse dot product cutoff for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "square root of weighted dot product cutoff for lbm-based annotation",
+      "display_name": "Square root of weighted dot product cutoff for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "square root of simple dot product cutoff for lbm-based annotation",
+      "display_name": "Square root of simple dot product cutoff for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "square root of reverse dot product cutoff for lbm-based annotation",
+      "display_name": "Square root of reverse dot product cutoff for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "matched peaks percentage cutoff for lbm-based annotation",
+      "display_name": "Matched peaks percentage cutoff for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "minimum spectrum match for lbm-based annotation",
+      "display_name": "Minimum spectrum match for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "total score cutoff for lbm-based annotation",
+      "display_name": "Total score cutoff for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms1 tolerance for lbm-based annotation",
+      "display_name": "MS1 tolerance for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms2 tolerance for lbm-based annotation",
+      "display_name": "MS2 tolerance for LBM-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use retention information for lbm-based annotation scoring",
+      "display_name": "Use retention information for LBM-based annotation scoring",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use retention information for lbm-based annotation filtering",
+      "display_name": "Use retention information for LBM-based annotation filtering",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use ccs for lbm-based annotation scoring",
+      "display_name": "Use CCS for LBM-based annotation scoring",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use ccs for lbm-based annotation filtering",
+      "display_name": "Use CCS for LBM-based annotation filtering",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "rt tolerance for text-based annotation",
+      "display_name": "RT tolerance for text-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ri tolerance for text-based annotation",
+      "display_name": "RI tolerance for text-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ccs tolerance for text-based annotation",
+      "display_name": "CCS tolerance for text-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "total score cutoff for text-based annotation",
+      "display_name": "Total score cutoff for text-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "accurate ms1 tolerance for text-based annotation",
+      "display_name": "Accurate MS1 tolerance for text-based annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use retention information for text-based annotation scoring",
+      "display_name": "Use retention information for text-based annotation scoring",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use retention information for text-based annotation filtering",
+      "display_name": "Use retention information for text-based annotation filtering",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use ccs for text-based annotation scoring",
+      "display_name": "Use CCS for text-based annotation scoring",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use ccs for text-based annotation filtering",
+      "display_name": "Use CCS for text-based annotation filtering",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "only report top hit for text-based annotation",
+      "display_name": "Only report top hit for text-based annotation",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "alignment reference file id",
+      "display_name": "Alignment reference file ID",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "retention time tolerance for alignment",
+      "display_name": "Retention time tolerance for alignment",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "retention time factor for alignment",
+      "display_name": "Retention time factor for alignment",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "spectrum similarity tolerance for alignment",
+      "display_name": "Spectrum similarity tolerance for alignment",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": "In dev/master, GC-MS uses 'EI similarity tolerance for GC-MS alignment' instead."
+    },
+    {
+      "canonical_key": "spectrum similarity factor for alignment",
+      "display_name": "Spectrum similarity factor for alignment",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": "In dev/master, GC-MS uses 'EI similarity factor for GC-MS alignment' instead."
+    },
+    {
+      "canonical_key": "ms1 tolerance for alignment",
+      "display_name": "MS1 tolerance for alignment",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms1 factor for alignment",
+      "display_name": "MS1 factor for alignment",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "force insert peaks in gap filling",
+      "display_name": "Force insert peaks in gap filling",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "together with alignment",
+      "display_name": "Together with alignment",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "execute automatic rt correction for alignment",
+      "display_name": "Execute automatic RT correction for alignment",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction reference file id",
+      "display_name": "Automatic RT correction reference file ID",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction rt bin width",
+      "display_name": "Automatic RT correction RT bin width",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": true,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction match rt tolerance",
+      "display_name": "Automatic RT correction match RT tolerance",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": true,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction minimum anchors",
+      "display_name": "Automatic RT correction minimum anchors",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 1.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction maximum anchors",
+      "display_name": "Automatic RT correction maximum anchors",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 1.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction minimum sample coverage",
+      "display_name": "Automatic RT correction minimum sample coverage",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 1.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction intensity quantile",
+      "display_name": "Automatic RT correction intensity quantile",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 1.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction maximum peak width quantile",
+      "display_name": "Automatic RT correction maximum peak width quantile",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 1.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction minimum signal to noise",
+      "display_name": "Automatic RT correction minimum signal to noise",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction minimum gaussian similarity",
+      "display_name": "Automatic RT correction minimum gaussian similarity",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 1.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction minimum ideal slope",
+      "display_name": "Automatic RT correction minimum ideal slope",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 1.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction outlier mad threshold",
+      "display_name": "Automatic RT correction outlier MAD threshold",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction reference centrality weight",
+      "display_name": "Automatic RT correction reference centrality weight",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction interpolate blanks by analytical order",
+      "display_name": "Automatic RT correction interpolate blanks by analytical order",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction local support rt window",
+      "display_name": "Automatic RT correction local support RT window",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction anchor mode",
+      "display_name": "Automatic RT correction anchor mode",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": {
+        "values": [
+          "Automatic",
+          "UserOnly",
+          "Hybrid"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": true,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction anchor library file path",
+      "display_name": "Automatic RT correction anchor library file path",
+      "aliases": [],
+      "kind": "path",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".txt",
+        ".tsv",
+        ".csv"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction anchor peak selection mode",
+      "display_name": "Automatic RT correction anchor peak selection mode",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": {
+        "values": [
+          "ClosestRt",
+          "HighestIntensity",
+          "Weighted"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction anchor peak selection rt weight",
+      "display_name": "Automatic RT correction anchor peak selection RT weight",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 1.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "peak count filter",
+      "display_name": "Peak count filter",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "n percent detected in one group",
+      "display_name": "N percent detected in one group",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "remove feature based on peak height fold-change",
+      "display_name": "Remove feature based on peak height fold-change",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "blank filtering",
+      "display_name": "Blank filtering",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "SampleMaxOverBlankAve",
+          "SampleAveOverBlankAve"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": true,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "fold change for blank filtering",
+      "display_name": "Fold change for blank filtering",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "sample max / blank average",
+      "display_name": "Sample max / blank average",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "sample average / blank average",
+      "display_name": "Sample average / blank average",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "keep reference matched metabolites",
+      "display_name": "Keep reference matched metabolites",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "keep suggested metabolites",
+      "display_name": "Keep suggested metabolites",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "keep removable features and assigned tag for checking",
+      "display_name": "Keep removable features and assigned tag for checking",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "replace true zero values with 1/2 of minimum peak height over all samples",
+      "display_name": "Replace true zero values with 1/2 of minimum peak height over all samples",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "execute rt correction",
+      "display_name": "Execute RT correction",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "rt correction with smoothing for rt diff",
+      "display_name": "RT correction with smoothing for RT diff",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "user setting intercept",
+      "display_name": "User setting intercept",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "rt diff calc method",
+      "display_name": "RT diff calc method",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "SampleMinusSampleAverage",
+          "SampleMinusReference"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "interpolation method",
+      "display_name": "Interpolation method",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Linear"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "extrapolation method (begin)",
+      "display_name": "Extrapolation method (begin)",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "UserSetting",
+          "FirstPoint",
+          "LinearExtrapolation"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "extrapolation method (end)",
+      "display_name": "Extrapolation method (end)",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "LastPoint",
+          "LinearExtrapolation"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "rt correction peak selection mode",
+      "display_name": "RT correction peak selection mode",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "ClosestRt",
+          "HighestIntensity",
+          "Weighted"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": true,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "rt correction peak selection rt weight",
+      "display_name": "RT correction peak selection RT weight",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 1.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "tracking isotope label",
+      "display_name": "Tracking isotope label",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "set fully labeled reference file",
+      "display_name": "Set fully labeled reference file",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "non labeled reference id",
+      "display_name": "Non labeled reference ID",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "fully labeled reference id",
+      "display_name": "Fully labeled reference ID",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "number of threads",
+      "display_name": "Number of threads",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 1.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "isotope tracking dictionary id",
+      "display_name": "Isotope tracking dictionary ID",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec execute",
+      "display_name": "CorrDec execute",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec ms2 tolerance",
+      "display_name": "CorrDec MS2 tolerance",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec minimum ms2 peak height",
+      "display_name": "CorrDec minimum MS2 peak height",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec minimum number of detected samples",
+      "display_name": "CorrDec minimum number of detected samples",
+      "aliases": [],
+      "kind": "count",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 1.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec exclude highly correlated spots",
+      "display_name": "CorrDec exclude highly correlated spots",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec minimum correlation coefficient (ms2)",
+      "display_name": "CorrDec minimum correlation coefficient (MS2)",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec margin 1 (target precursor)",
+      "display_name": "CorrDec margin 1 (target precursor)",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec margin 2 (coeluted precursor)",
+      "display_name": "CorrDec margin 2 (coeluted precursor)",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec minimum detected rate",
+      "display_name": "CorrDec minimum detected rate",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec minimum ms2 relative intensity",
+      "display_name": "CorrDec minimum MS2 relative intensity",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "corrdec remove peaks larger than precursor",
+      "display_name": "CorrDec remove peaks larger than precursor",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "msp annotator settings file path",
+      "display_name": "MSP annotator settings file path",
+      "aliases": [
+        "msp annotation settings file path",
+        "msp search settings file path"
+      ],
+      "kind": "annotator_tsv_path",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".tsv",
+        ".txt"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "text annotator settings file path",
+      "display_name": "Text annotator settings file path",
+      "aliases": [
+        "text library annotator settings file path",
+        "text db annotator settings file path",
+        "text annotation settings file path"
+      ],
+      "kind": "annotator_tsv_path",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".tsv",
+        ".txt"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "lbm annotator priority",
+      "display_name": "LBM annotator priority",
+      "aliases": [
+        "lbm annotation priority"
+      ],
+      "kind": "int",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "alignment light mode",
+      "display_name": "Alignment light mode",
+      "aliases": [
+        "alignment light",
+        "console alignment light mode"
+      ],
+      "kind": "bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "detailed alignment provenance",
+      "display_name": "Detailed alignment provenance",
+      "aliases": [
+        "export detailed alignment provenance"
+      ],
+      "kind": "bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "export annotation candidates",
+      "display_name": "Export annotation candidates",
+      "aliases": [
+        "annotation candidates"
+      ],
+      "kind": "bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "automatic rt correction preview only",
+      "display_name": "Automatic RT correction preview only",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": true,
+      "expected_extensions": [],
+      "notes": "An unusable value causes LcmsProcess to refuse the run."
+    },
+    {
+      "canonical_key": "lipid rt check",
+      "display_name": "Lipid RT check",
+      "aliases": [],
+      "kind": "auto_or_bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "lipid rt check operating point",
+      "display_name": "Lipid RT check operating point",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Precision",
+          "Balanced",
+          "Recall",
+          "Strict",
+          "Default"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "lipid rt check chromatography",
+      "display_name": "Lipid RT check chromatography",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Auto",
+          "RP",
+          "HILIC",
+          "ReversedPhase"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "lipid rt check plausibility profile",
+      "display_name": "Lipid RT check plausibility profile",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Standard",
+          "Permissive",
+          "Strict",
+          "Auto",
+          "Off"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "lipid rt check class-level matches",
+      "display_name": "Lipid RT check class-level matches",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Keep",
+          "Flag",
+          "Demote",
+          "Ignore",
+          "Auto"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "lipid rt check minor duplicates",
+      "display_name": "Lipid RT check minor duplicates",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Keep",
+          "Flag",
+          "Demote",
+          "Suppress",
+          "Ignore"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "lipid rt check secondary-only features",
+      "display_name": "Lipid RT check secondary-only features",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Keep",
+          "Flag",
+          "Demote",
+          "Ignore"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ri dictionary file path",
+      "display_name": "RI dictionary file path",
+      "aliases": [
+        "ri dictionary file paths",
+        "ri index file path",
+        "ri index file pathes",
+        "ri index file paths"
+      ],
+      "kind": "path",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [
+        ".txt",
+        ".tsv"
+      ],
+      "notes": null
+    },
+    {
+      "canonical_key": "retention type",
+      "display_name": "Retention type",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "RT",
+          "RI"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ri compound type",
+      "display_name": "RI compound type",
+      "aliases": [
+        "ri compound"
+      ],
+      "kind": "enum",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "Fames",
+          "Alkanes"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": true,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "alignment index type",
+      "display_name": "Alignment index type",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "RT",
+          "RI"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "retention index tolerance for alignment",
+      "display_name": "Retention index tolerance for alignment",
+      "aliases": [
+        "retention index alignment tolerance"
+      ],
+      "kind": "float",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "replace quant mass by user defined value",
+      "display_name": "Replace quant mass by user defined value",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "is quant mass based on base peak mz",
+      "display_name": "Is quant mass based on base peak mz",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "drift time begin",
+      "display_name": "Drift time begin",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "drift time end",
+      "display_name": "Drift time end",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "drift time alignment tolerance",
+      "display_name": "Drift time alignment tolerance",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "drift time alignment factor",
+      "display_name": "Drift time alignment factor",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ion mobility type",
+      "display_name": "Ion mobility type",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "TIMS",
+          "DTIMS",
+          "TWIMS",
+          "CCS"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {}
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "accumulated rt range",
+      "display_name": "Accumulated RT range",
+      "aliases": [
+        "accumulated rt ragne"
+      ],
+      "kind": "float",
+      "modes": [
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "accumulate ms2 spectra",
+      "display_name": "Accumulate MS2 spectra",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "collision type",
+      "display_name": "Collision type",
+      "aliases": [],
+      "kind": "enum",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": {
+        "values": [
+          "CID",
+          "HCD",
+          "EIEIO",
+          "OAD",
+          "EID"
+        ],
+        "case_sensitive": false,
+        "normalize_spaces_underscores": false,
+        "silent_ignore_on_invalid": false,
+        "accepts_numeric_enum": false,
+        "aliases": {
+          "ead": "EIEIO"
+        }
+      },
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "export as mztabm format",
+      "display_name": "Export as mztabM format",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use reference matched peaks only for alignment",
+      "display_name": "Use reference matched peaks only for alignment",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": "Overridden (not read) in dims, imms, and lcimms."
+    },
+    {
+      "canonical_key": "ms/ms entropy cleanup",
+      "display_name": "MS/MS entropy cleanup",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms/ms maximum spectral entropy",
+      "display_name": "MS/MS maximum spectral entropy",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": true,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms/ms entropy cleanup protected percent of base peak",
+      "display_name": "MS/MS entropy cleanup protected percent of base peak",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass recalibration",
+      "display_name": "Mass recalibration",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": true,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass recalibration search window (ppm)",
+      "display_name": "Mass recalibration search window (ppm)",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": true,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": true,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass recalibration minimum correction (ppm)",
+      "display_name": "Mass recalibration minimum correction (ppm)",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": true,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms2 mass accuracy preview only",
+      "display_name": "MS2 mass accuracy preview only",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": true,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "annotation mass accuracy preview only",
+      "display_name": "Annotation mass accuracy preview only",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": true,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "annotation mass accuracy search window (ppm)",
+      "display_name": "Annotation mass accuracy search window (ppm)",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": true,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": true,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ei similarity tolerance for gc-ms alignment",
+      "display_name": "EI similarity tolerance for GC-MS alignment",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ei similarity factor for gc-ms alignment",
+      "display_name": "EI similarity factor for GC-MS alignment",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "join spots split by retention drift",
+      "display_name": "Join spots split by retention drift",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "split spot join window",
+      "display_name": "Split spot join window",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "export folder path",
+      "display_name": "Export folder path",
+      "aliases": [],
+      "kind": "path",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "height matrix export",
+      "display_name": "Height matrix export",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "peak area matrix export",
+      "display_name": "Peak area matrix export",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "peak id matrix export",
+      "display_name": "Peak ID matrix export",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "retention time matrix export",
+      "display_name": "Retention time matrix export",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass matrix export",
+      "display_name": "Mass matrix export",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "sn matrix export",
+      "display_name": "SN matrix export",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "gcms"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use generated lipid library",
+      "display_name": "Use generated lipid library",
+      "aliases": [
+        "generated lipid annotation"
+      ],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "generated lipid annotator priority",
+      "display_name": "Generated lipid annotator priority",
+      "aliases": [
+        "generated lipid annotation priority"
+      ],
+      "kind": "int",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms1 tolerance for generated lipid annotation",
+      "display_name": "MS1 tolerance for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ms2 tolerance for generated lipid annotation",
+      "display_name": "MS2 tolerance for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass range begin for generated lipid annotation",
+      "display_name": "Mass range begin for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "mass range end for generated lipid annotation",
+      "display_name": "Mass range end for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "relative amplitude cutoff for generated lipid annotation",
+      "display_name": "Relative amplitude cutoff for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "absolute amplitude cutoff for generated lipid annotation",
+      "display_name": "Absolute amplitude cutoff for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "square root of weighted dot product cutoff for generated lipid annotation",
+      "display_name": "Square root of weighted dot product cutoff for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "square root of simple dot product cutoff for generated lipid annotation",
+      "display_name": "Square root of simple dot product cutoff for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "square root of reverse dot product cutoff for generated lipid annotation",
+      "display_name": "Square root of reverse dot product cutoff for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "matched peaks percentage cutoff for generated lipid annotation",
+      "display_name": "Matched peaks percentage cutoff for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "minimum spectrum match for generated lipid annotation",
+      "display_name": "Minimum spectrum match for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "total score cutoff for generated lipid annotation",
+      "display_name": "Total score cutoff for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "rt tolerance for generated lipid annotation",
+      "display_name": "RT tolerance for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "ccs tolerance for generated lipid annotation",
+      "display_name": "CCS tolerance for generated lipid annotation",
+      "aliases": [],
+      "kind": "float",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": 0.0,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use retention information for generated lipid annotation scoring",
+      "display_name": "Use retention information for generated lipid annotation scoring",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use retention information for generated lipid annotation filtering",
+      "display_name": "Use retention information for generated lipid annotation filtering",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use ccs for generated lipid annotation scoring",
+      "display_name": "Use CCS for generated lipid annotation scoring",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    },
+    {
+      "canonical_key": "use ccs for generated lipid annotation filtering",
+      "display_name": "Use CCS for generated lipid annotation filtering",
+      "aliases": [],
+      "kind": "bool",
+      "modes": [
+        "lcms",
+        "dims"
+      ],
+      "not_applicable_modes": [],
+      "enum": null,
+      "min_value": null,
+      "max_value": null,
+      "exclusive_min": false,
+      "exclusive_max": false,
+      "hard_stop_on_unusable": false,
+      "expected_extensions": [],
+      "notes": null
+    }
+  ],
+  "range_pairs": [
+    {
+      "begin_key": "retention time begin",
+      "end_key": "retention time end",
+      "strict": true,
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ]
+    },
+    {
+      "begin_key": "ms1 mass range begin",
+      "end_key": "ms1 mass range end",
+      "strict": true,
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ]
+    },
+    {
+      "begin_key": "ms2 mass range begin",
+      "end_key": "ms2 mass range end",
+      "strict": true,
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ]
+    },
+    {
+      "begin_key": "mass range begin for msp-based annotation",
+      "end_key": "mass range end for msp-based annotation",
+      "strict": true,
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ]
+    },
+    {
+      "begin_key": "mass range begin for lbm-based annotation",
+      "end_key": "mass range end for lbm-based annotation",
+      "strict": true,
+      "modes": [
+        "lcms",
+        "gcms",
+        "dims",
+        "imms",
+        "lcimms"
+      ]
+    },
+    {
+      "begin_key": "drift time begin",
+      "end_key": "drift time end",
+      "strict": true,
+      "modes": [
+        "imms",
+        "lcimms"
+      ]
+    },
+    {
+      "begin_key": "automatic rt correction minimum anchors",
+      "end_key": "automatic rt correction maximum anchors",
+      "strict": false,
+      "modes": [
+        "lcms"
+      ]
+    },
+    {
+      "begin_key": "mass range begin for generated lipid annotation",
+      "end_key": "mass range end for generated lipid annotation",
+      "strict": true,
+      "modes": [
+        "lcms",
+        "dims"
+      ]
+    }
+  ],
+  "known_noop_keys": [
+    {
+      "key": "ionization",
+      "reason": "Set automatically by MS-DIAL Console (EI for gcms, ESI for other modes); ignored in method files."
+    },
+    {
+      "key": "instrument type",
+      "reason": "GUI metadata header; not read by MS-DIAL Console."
+    },
+    {
+      "key": "instrument",
+      "reason": "GUI metadata header; not read by MS-DIAL Console."
+    },
+    {
+      "key": "authors",
+      "reason": "GUI metadata header; not read by MS-DIAL Console."
+    },
+    {
+      "key": "license",
+      "reason": "GUI metadata header; not read by MS-DIAL Console."
+    },
+    {
+      "key": "comment",
+      "reason": "GUI metadata header; not read by MS-DIAL Console."
+    },
+    {
+      "key": "process option",
+      "reason": "GUI-exported key; Console always runs peak detection and annotation and controls alignment via 'Together with alignment'."
+    },
+    {
+      "key": "only report top hit for lbm-based annotation",
+      "reason": "GUI-exported key that MS-DIAL Console does not read."
+    }
+  ]
+}
